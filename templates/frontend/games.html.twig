@@ -1,0 +1,58 @@
+{% extends 'base_frontend.html.twig' %}
+
+{% block title %}Juegos Disponibles{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #667eea; margin-bottom: 1rem;">Juegos Disponibles</h2>
+    <p style="color: #666;">Selecciona un juego para ver el ranking o empezar a jugar</p>
+    
+    <div id="loading" class="loading">Cargando juegos...</div>
+    <div id="games-container" class="games-grid hidden"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Redirect if not logged in
+    if (!isLoggedIn()) {
+        window.location.href = '/login';
+    }
+
+    async function loadGames() {
+        try {
+            const data = await fetchGames();
+            const gamesContainer = document.getElementById('games-container');
+            const loading = document.getElementById('loading');
+            
+            loading.classList.add('hidden');
+            gamesContainer.classList.remove('hidden');
+
+            if (data.games.length === 0) {
+                gamesContainer.innerHTML = '<p>No hay juegos disponibles en este momento.</p>';
+                return;
+            }
+
+            gamesContainer.innerHTML = data.games.map(game => `
+                <div class="game-card" onclick="window.location.href='/game/${game.id}/ranking'">
+                    <img src="${game.image || '/images/default-game.png'}" alt="${game.name}">
+                    <div class="game-card-content">
+                        <h3>${game.name}</h3>
+                        <p>${game.description || 'Un juego emocionante'}</p>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn-primary" onclick="event.stopPropagation(); window.location.href='/game/${game.id}/ranking'">Ver Ranking</button>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); window.location.href='/game/${game.id}/play'">Jugar</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        } catch (error) {
+            document.getElementById('loading').innerHTML = 
+                `<div class="alert alert-error">Error al cargar los juegos: ${error.message}</div>`;
+        }
+    }
+
+    // Load games when page loads
+    loadGames();
+</script>
+{% endblock %}

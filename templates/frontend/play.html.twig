@@ -1,0 +1,99 @@
+{% extends 'base_frontend.html.twig' %}
+
+{% block title %}Jugar{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="color: #667eea; margin: 0;" id="game-name">Juego</h2>
+        <a href="/game/{{ gameId }}/ranking" style="color: #667eea;">Ver Ranking</a>
+    </div>
+
+    <div id="game-container">
+        <!-- Aquí se integrará el juego de Marco -->
+        <div style="text-align: center;">
+            <h3 style="color: #667eea; margin-bottom: 1rem;">Juego en Desarrollo</h3>
+            <p style="color: #666; margin-bottom: 2rem;">
+                Este es el contenedor donde se integrará el juego de Marco.
+            </p>
+            
+            <!-- Ejemplo de juego simple de prueba -->
+            <div id="game-demo" style="max-width: 600px; margin: 0 auto;">
+                <p style="margin-bottom: 1rem;">Juego de prueba - Haz clic en los botones para sumar puntos</p>
+                <div style="font-size: 2rem; margin: 2rem 0; color: #667eea;">
+                    Puntos: <strong id="demo-points">0</strong>
+                </div>
+                <button class="btn-primary" onclick="addPoints(10)">+10 puntos</button>
+                <button class="btn-secondary" onclick="addPoints(50)">+50 puntos</button>
+                <button class="btn-primary" onclick="addPoints(100)" style="margin-left: 1rem;">+100 puntos</button>
+                <br><br>
+                <button class="btn-primary" onclick="finishGame()" style="background: #2ed573;">
+                    ✓ Terminar Juego y Guardar Puntuación
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 1rem;">
+    <a href="/games" style="color: #667eea;">← Volver a Juegos</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Redirect if not logged in
+    if (!isLoggedIn()) {
+        window.location.href = '/login';
+    }
+
+    const gameId = {{ gameId }};
+    let currentPoints = 0;
+
+    // Load game info
+    async function loadGameInfo() {
+        try {
+            const data = await fetchGameInfo(gameId);
+            document.getElementById('game-name').textContent = data.game.name;
+        } catch (error) {
+            console.error('Error loading game info:', error);
+        }
+    }
+
+    // Demo game functions
+    function addPoints(points) {
+        currentPoints += points;
+        document.getElementById('demo-points').textContent = currentPoints;
+    }
+
+    // Function to finish game and save score
+    async function finishGame() {
+        if (currentPoints === 0) {
+            alert('Necesitas obtener puntos antes de guardar');
+            return;
+        }
+
+        try {
+            await saveScore(gameId, currentPoints);
+            alert(`¡Puntuación guardada! Has obtenido ${currentPoints} puntos`);
+            window.location.href = `/game/${gameId}/ranking`;
+        } catch (error) {
+            alert('Error al guardar la puntuación: ' + error.message);
+        }
+    }
+
+    // Esta función será llamada por el juego de Marco cuando termine
+    // Marco debe llamar a: window.saveGameScore(puntos)
+    window.saveGameScore = async function(points) {
+        try {
+            await saveScore(gameId, points);
+            alert(`¡Puntuación guardada! Has obtenido ${points} puntos`);
+            window.location.href = `/game/${gameId}/ranking`;
+        } catch (error) {
+            alert('Error al guardar la puntuación: ' + error.message);
+        }
+    };
+
+    loadGameInfo();
+</script>
+{% endblock %}

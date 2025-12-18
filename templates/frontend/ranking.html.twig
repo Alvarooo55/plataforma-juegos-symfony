@@ -1,0 +1,99 @@
+{% extends 'base_frontend.html.twig' %}
+
+{% block title %}Ranking del Juego{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div id="loading" class="loading">Cargando ranking...</div>
+    
+    <div id="ranking-content" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div>
+                <h2 style="color: #667eea; margin-bottom: 0.5rem;" id="game-name">Ranking</h2>
+                <p style="color: #666;">Top 10 mejores puntuaciones</p>
+            </div>
+            <button class="btn-primary" onclick="window.location.href='/game/{{ gameId }}/play'">
+                🎮 Jugar Ahora
+            </button>
+        </div>
+
+        <div id="user-score-display" class="hidden" style="background: #fff3cd; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+            <strong>Tu mejor puntuación:</strong> <span id="user-points"></span> puntos
+            <span style="color: #666; margin-left: 1rem;" id="user-date"></span>
+        </div>
+
+        <table class="ranking-table">
+            <thead>
+                <tr>
+                    <th>Posición</th>
+                    <th>Jugador</th>
+                    <th>Puntuación</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody id="ranking-tbody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div style="margin-top: 1rem;">
+    <a href="/games" style="color: #667eea;">← Volver a Juegos</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Redirect if not logged in
+    if (!isLoggedIn()) {
+        window.location.href = '/login';
+    }
+
+    const gameId = {{ gameId }};
+
+    async function loadRanking() {
+        try {
+            const data = await fetchRanking(gameId);
+            const loading = document.getElementById('loading');
+            const content = document.getElementById('ranking-content');
+            
+            loading.classList.add('hidden');
+            content.classList.remove('hidden');
+
+            // Set game name
+            document.getElementById('game-name').textContent = `Ranking - ${data.game.name}`;
+
+            // Display user score if exists
+            if (data.userScore) {
+                const userScoreDisplay = document.getElementById('user-score-display');
+                userScoreDisplay.classList.remove('hidden');
+                document.getElementById('user-points').textContent = data.userScore.points;
+                document.getElementById('user-date').textContent = `Jugado el ${new Date(data.userScore.playedAt).toLocaleDateString()}`;
+            }
+
+            // Display ranking
+            const tbody = document.getElementById('ranking-tbody');
+            
+            if (data.ranking.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center;">No hay puntuaciones todavía. ¡Sé el primero!</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.ranking.map((score, index) => `
+                <tr>
+                    <td class="position">#${index + 1}</td>
+                    <td>${score.user.username}</td>
+                    <td><strong>${score.points}</strong> puntos</td>
+                    <td>${new Date(score.playedAt).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        } catch (error) {
+            document.getElementById('loading').innerHTML = 
+                `<div class="alert alert-error">Error al cargar el ranking: ${error.message}</div>`;
+        }
+    }
+
+    // Load ranking when page loads
+    loadRanking();
+</script>
+{% endblock %}

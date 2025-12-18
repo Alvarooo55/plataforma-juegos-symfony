@@ -1,0 +1,58 @@
+{% extends 'base_frontend.html.twig' %}
+
+{% block title %}Login - Plataforma de Juegos{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto;">
+    <h2 style="color: #667eea; margin-bottom: 2rem; text-align: center;">Iniciar Sesión</h2>
+    
+    <div id="login-error" class="alert alert-error hidden"></div>
+    
+    <form id="login-form">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="tu@email.com">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Iniciar Sesión</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 1.5rem; color: #666;">
+        ¿No tienes cuenta? <a href="/register" style="color: #667eea;">Regístrate aquí</a>
+    </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Redirect if already logged in
+    if (isLoggedIn()) {
+        window.location.href = '/games';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('login-error');
+
+        try {
+            const result = await login(email, password);
+            
+            if (result.token) {
+                // Success - redirect to games
+                window.location.href = '/games';
+            }
+        } catch (error) {
+            errorDiv.textContent = error.message || 'Error al iniciar sesión';
+            errorDiv.classList.remove('hidden');
+        }
+    });
+</script>
+{% endblock %}

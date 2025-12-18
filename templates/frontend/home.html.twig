@@ -1,0 +1,51 @@
+{% extends 'base_frontend.html.twig' %}
+
+{% block title %}Inicio - Plataforma de Juegos{% endblock %}
+
+{% block content %}
+<div class="card text-center">
+    <h1 style="color: #667eea; margin-bottom: 1rem;">Bienvenido a la Plataforma de Juegos</h1>
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
+        La mejor plataforma para jugar y competir con tus amigos
+    </p>
+    
+    <div id="home-logged-out">
+        <p style="margin-bottom: 2rem;">Para empezar a jugar, necesitas iniciar sesión o registrarte</p>
+        <a href="/login" class="btn-primary">Iniciar Sesión</a>
+        <a href="/register" class="btn-secondary">Registrarse</a>
+    </div>
+
+    <div id="home-logged-in" class="hidden">
+        <p style="margin-bottom: 2rem;">¡Estás listo para jugar!</p>
+        <a href="/games" class="btn-primary">Ver Juegos Disponibles</a>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="color: #667eea; margin-bottom: 1rem;">Características</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+        <div style="text-align: center;">
+            <h3 style="color: #667eea;">🎯 Múltiples Juegos</h3>
+            <p style="color: #666;">Accede a una variedad de juegos divertidos</p>
+        </div>
+        <div style="text-align: center;">
+            <h3 style="color: #667eea;">🏆 Rankings</h3>
+            <p style="color: #666;">Compite con otros jugadores por el primer lugar</p>
+        </div>
+        <div style="text-align: center;">
+            <h3 style="color: #667eea;">📊 Puntuaciones</h3>
+            <p style="color: #666;">Guarda y consulta tus mejores resultados</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Check if user is logged in
+    if (isLoggedIn()) {
+        document.getElementById('home-logged-out').classList.add('hidden');
+        document.getElementById('home-logged-in').classList.remove('hidden');
+    }
+</script>
+{% endblock %}
