@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adivina el Número</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body { 
+    text-align:center; 
+    font-family:Arial, sans-serif; 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+  }
+  .game-container {
+    background: rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  h1 { 
+    margin-bottom: 1rem; 
+    font-size: 2rem;
+  }
+  h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+  .score-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffd700;
+  }
+  input, button { 
+    font-size:18px; 
+    margin:10px; 
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+  }
+  input {
+    background: white;
+    color: #333;
+    width: 150px;
+  }
+  button {
+    background: #667eea;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+  button:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+  }
+  button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  #msg {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    min-height: 30px;
+    color: #ffd700;
+  }
+  .controls {
+    margin-top: 1.5rem;
+  }
+  .btn-finish {
+    background: #28a745;
+  }
+  .btn-finish:hover {
+    background: #218838;
+  }
+</style>
+</head>
+<body>
+<div class="game-container">
+  <h1>🎯 Adivina el Número</h1>
+  <h2>Puntaje: <span class="score-display" id="score">100</span></h2>
+  <p style="margin-bottom: 1rem;">Adivina un número entre 1 y 100</p>
+  <div>
+    <input id="num" type="number" min="1" max="100" placeholder="Tu número">
+    <button onclick="checkGuess()">🎲 Probar</button>
+  </div>
+  <p id="msg"></p>
+  <div class="controls">
+    <button class="btn-finish" onclick="finishGame()">✅ Terminar y Guardar</button>
+  </div>
+</div>
+
+<script>
+let secret = Math.floor(Math.random()*100) + 1;
+let score = 100;
+let gameFinished = false;
+
+function checkGuess() {
+  if (gameFinished) return;
+  
+  const guess = Number(document.getElementById("num").value);
+  const msg = document.getElementById("msg");
+
+  if(!guess || guess < 1 || guess > 100) {
+    msg.textContent = "Por favor, ingresa un número entre 1 y 100";
+    return;
+  }
+
+  if(guess < secret) {
+    msg.textContent = "📈 ¡Más alto!";
+    score = Math.max(0, score - 5);
+  } else if(guess > secret) {
+    msg.textContent = "📉 ¡Más bajo!";
+    score = Math.max(0, score - 5);
+  } else {
+    msg.textContent = `🎉 ¡Correcto! El número era ${secret}`;
+    gameFinished = true;
+    setTimeout(() => {
+      if(confirm(`¡Ganaste! Puntaje final: ${score}\\n¿Guardar puntuación?`)) {
+        finishGame();
+      }
+    }, 500);
+  }
+  document.getElementById("score").textContent = score;
+  document.getElementById("num").value = '';
+}
+
+function finishGame() {
+  // Enviar score al padre (play.html.twig)
+  if(window.parent && window.parent.saveGameScore) {
+    window.parent.saveGameScore(score);
+  } else {
+    alert(`Puntaje final: ${score}`);
+    window.location.href = '/games';
+  }
+}
+
+// Enter para probar
+document.getElementById("num").addEventListener('keypress', (e) => {
+  if(e.key === 'Enter') checkGuess();
+});
+</script>
+</body>
+</html>

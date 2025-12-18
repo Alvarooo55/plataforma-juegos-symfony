@@ -54,6 +54,14 @@
         const confirmPassword = document.getElementById('confirm-password').value;
         const errorDiv = document.getElementById('register-error');
 
+        // Debug log detallado
+        console.log('=== FORMULARIO DEBUG ===');
+        console.log('Campo username existe?', document.getElementById('username'));
+        console.log('Valor username:', username, '(tipo:', typeof username, 'length:', username?.length, ')');
+        console.log('Valor email:', email);
+        console.log('Valor password:', password);
+        console.log('========================');
+
         // Validate passwords match
         if (password !== confirmPassword) {
             errorDiv.textContent = 'Las contraseñas no coinciden';
@@ -64,6 +72,7 @@
         try {
             // Debug log
             console.log('Datos a enviar:', {username, email, password});
+            console.log('Llamando a register con:', username, email, password);
             const result = await register(username, email, password);
             
             if (result.token) {

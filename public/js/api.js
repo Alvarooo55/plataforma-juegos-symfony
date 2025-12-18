@@ -67,6 +67,17 @@ async function apiRequest(endpoint, options = {}) {
         headers['Authorization'] = `Bearer ${token}`;
     }
 
+    // Debug: log the full request
+    console.log('=== API REQUEST DEBUG ===');
+    console.log('Endpoint:', endpoint);
+    console.log('Options:', options);
+    console.log('Headers:', headers);
+    console.log('Body (raw):', options.body);
+    if (options.body) {
+        console.log('Body (parsed):', JSON.parse(options.body));
+    }
+    console.log('========================');
+
     const response = await fetch(`${API_URL}${endpoint}`, {
         ...options,
         headers,
@@ -85,9 +96,15 @@ async function apiRequest(endpoint, options = {}) {
  * Register new user
  */
 async function register(username, email, password) {
-    console.log('register() llamada con:', { username, email, password });
+    console.log('=== REGISTER FUNCTION DEBUG ===');
+    console.log('username recibido:', username, '(tipo:', typeof username, ')');
+    console.log('email recibido:', email, '(tipo:', typeof email, ')');
+    console.log('password recibido:', password, '(tipo:', typeof password, ')');
+    
     const body = { username, email, password };
-    console.log('Body a enviar:', JSON.stringify(body));
+    console.log('Body construido:', body);
+    console.log('Body JSON.stringify:', JSON.stringify(body));
+    console.log('===============================');
     
     const data = await apiRequest('/auth/register', {
         method: 'POST',
@@ -178,7 +195,7 @@ function updateNavbar() {
 
     // Update username display
     if (isAuth && user) {
-        document.getElementById('username').textContent = user.username;
+        document.getElementById('navbar-username').textContent = user.username;
     }
 }
 

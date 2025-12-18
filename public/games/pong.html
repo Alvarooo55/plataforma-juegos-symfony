@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pong</title>
+<style>
+  body {
+    text-align:center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color:white;
+    font-family:Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+  }
+  .game-container {
+    background: rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  h1 { margin-bottom: 0.5rem; }
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+  .score-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffd700;
+  }
+  canvas {
+    background:black;
+    display:block;
+    margin: 1rem auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  .instructions {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  button {
+    margin-top: 1rem;
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+  button:hover {
+    background: #218838;
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+<body>
+<div class="game-container">
+  <h1>🏓 Pong</h1>
+  <h2>Puntaje: <span class="score-display" id="score">0</span></h2>
+  <canvas id="pong" width="500" height="300"></canvas>
+  <p class="instructions">Usa las flechas ⬆️ ⬇️ para mover la paleta</p>
+  <button onclick="finishGame()">✅ Terminar y Guardar</button>
+</div>
+
+<script>
+const canvas = document.getElementById("pong");
+const ctx = canvas.getContext("2d");
+
+let paddleY = 120;
+const paddleHeight = 60, paddleWidth = 10;
+
+let ballX = 250, ballY = 150;
+let ballRadius = 8;
+let dx = 3, dy = 3;
+
+let score = 0;
+let gameOver = false;
+
+function draw() {
+  if(gameOver) return;
+  
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // Paleta
+  ctx.fillStyle = "white";
+  ctx.fillRect(10, paddleY, paddleWidth, paddleHeight);
+
+  // Bola
+  ctx.beginPath();
+  ctx.arc(ballX, ballY, ballRadius, 0, Math.PI*2);
+  ctx.fill();
+
+  // Movimiento bola
+  ballX += dx;
+  ballY += dy;
+
+  // Rebote paredes superior/inferior
+  if(ballY - ballRadius < 0 || ballY + ballRadius > canvas.height) dy *= -1;
+
+  // Rebote paleta
+  if(ballX - ballRadius < 10 + paddleWidth &&
+     ballY > paddleY &&
+     ballY < paddleY + paddleHeight) {
+    dx *= -1;
+    ballX = 10 + paddleWidth + ballRadius;
+    score++;
+    document.getElementById("score").textContent = score;
+  }
+
+  // Si se pierde
+  if(ballX - ballRadius < 0) {
+    gameOver = true;
+    if(confirm(`Game Over! Puntaje: ${score}\\n¿Guardar puntuación?`)) {
+      finishGame();
+    } else {
+      resetGame();
+    }
+    return;
+  }
+
+  // Rebote pared derecha
+  if(ballX + ballRadius > canvas.width) dx *= -1;
+}
+
+function resetGame() {
+  ballX = 250;
+  ballY = 150;
+  dx = 3;
+  dy = 3;
+  score = 0;
+  gameOver = false;
+  document.getElementById("score").textContent = score;
+}
+
+function finishGame() {
+  gameOver = true;
+  // Enviar score al padre (play.html.twig)
+  if(window.parent && window.parent.saveGameScore) {
+    window.parent.saveGameScore(score);
+  } else {
+    alert(`Puntaje final: ${score}`);
+    window.location.href = '/games';
+  }
+}
+
+setInterval(draw, 10);
+
+// Control paleta
+document.addEventListener("keydown", e => {
+  if(gameOver) return;
+  if(e.key === "ArrowUp" && paddleY > 0) paddleY -= 15;
+  if(e.key === "ArrowDown" && paddleY + paddleHeight < canvas.height) paddleY += 15;
+});
+</script>
+</body>
+</html>

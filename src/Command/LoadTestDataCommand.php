@@ -39,23 +39,23 @@ class LoadTestDataCommand extends Command
         // Crear juegos de prueba
         $games = [
             [
-                'name' => 'Juego de Memoria',
-                'description' => 'Encuentra las parejas de cartas iguales',
-                'image' => '/images/memory-game.png',
+                'name' => 'Adivina el Número',
+                'description' => 'Adivina el número secreto entre 1 y 100. Cada intento incorrecto reduce tu puntuación.',
+                'image' => '/images/adivina-game.png',
             ],
             [
                 'name' => 'Snake',
-                'description' => 'El clásico juego de la serpiente',
+                'description' => 'Controla la serpiente y come la comida roja. No choques contra las paredes ni contra ti mismo.',
                 'image' => '/images/snake-game.png',
             ],
             [
-                'name' => 'Tetris',
-                'description' => 'Organiza las piezas que caen',
-                'image' => '/images/tetris-game.png',
+                'name' => 'Snake 2',
+                'description' => 'Segunda versión del clásico juego Snake con velocidad incrementada.',
+                'image' => '/images/snake2-game.png',
             ],
             [
                 'name' => 'Pong',
-                'description' => 'El juego clásico de ping pong',
+                'description' => 'Controla la paleta y evita que la pelota se escape. Cada rebote suma puntos.',
                 'image' => '/images/pong-game.png',
             ],
         ];
