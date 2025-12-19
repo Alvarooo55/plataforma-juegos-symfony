@@ -1,0 +1,46 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#11998e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38ef7d;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow2">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="url(#bg2)"/>
+  
+  <!-- Grid pattern -->
+  <g opacity="0.1">
+    <line x1="0" y1="60" x2="400" y2="60" stroke="#ffffff" stroke-width="1"/>
+    <line x1="0" y1="120" x2="400" y2="120" stroke="#ffffff" stroke-width="1"/>
+    <line x1="0" y1="180" x2="400" y2="180" stroke="#ffffff" stroke-width="1"/>
+    <line x1="0" y1="240" x2="400" y2="240" stroke="#ffffff" stroke-width="1"/>
+    <line x1="80" y1="0" x2="80" y2="300" stroke="#ffffff" stroke-width="1"/>
+    <line x1="160" y1="0" x2="160" y2="300" stroke="#ffffff" stroke-width="1"/>
+    <line x1="240" y1="0" x2="240" y2="300" stroke="#ffffff" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="300" stroke="#ffffff" stroke-width="1"/>
+  </g>
+  
+  <!-- Snake body -->
+  <rect x="100" y="120" width="30" height="30" rx="5" fill="#ffffff" filter="url(#shadow2)"/>
+  <rect x="130" y="120" width="30" height="30" rx="5" fill="#ffffff" filter="url(#shadow2)"/>
+  <rect x="160" y="120" width="30" height="30" rx="5" fill="#ffffff" filter="url(#shadow2)"/>
+  <rect x="190" y="120" width="30" height="30" rx="5" fill="#ffffff" filter="url(#shadow2)"/>
+  <rect x="220" y="120" width="30" height="30" rx="5" fill="#ffffff" filter="url(#shadow2)"/>
+  <rect x="220" y="150" width="30" height="30" rx="5" fill="#ffffff" filter="url(#shadow2)"/>
+  
+  <!-- Snake eyes on head -->
+  <circle cx="230" cy="158" r="3" fill="#11998e"/>
+  <circle cx="240" cy="158" r="3" fill="#11998e"/>
+  
+  <!-- Food (apple) -->
+  <circle cx="295" cy="195" r="12" fill="#ff4757" filter="url(#shadow2)"/>
+  <rect x="292" y="183" width="3" height="8" fill="#2d3436"/>
+  
+  <!-- Title -->
+  <text x="200" y="50" font-family="Arial" font-size="36" fill="#ffffff" text-anchor="middle" font-weight="bold">SNAKE</text>
+</svg>

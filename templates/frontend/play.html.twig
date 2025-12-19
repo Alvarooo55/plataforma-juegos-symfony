@@ -32,10 +32,9 @@
 
     const gameId = {{ gameId }};
     const gameFiles = {
-        1: '/games/adivina.html',  // Memoria -> Adivina
-        2: '/games/snake.html',     // Snake
-        3: '/games/snake.html',     // Tetris -> Snake (temporal)
-        4: '/games/pong.html'       // Pong
+        1: '/game-files/adivina.html',  // Adivina el Número
+        2: '/game-files/snake.html',     // Snake
+        3: '/game-files/pong.html'       // Pong
     };
 
     // Load game info
@@ -45,7 +44,7 @@
             document.getElementById('game-name').textContent = data.game.name;
             
             // Load game iframe
-            const gameFile = gameFiles[gameId] || '/games/adivina.html';
+            const gameFile = gameFiles[gameId] || '/game-files/adivina.html';
             document.getElementById('game-frame').src = gameFile;
         } catch (error) {
             console.error('Error loading game info:', error);

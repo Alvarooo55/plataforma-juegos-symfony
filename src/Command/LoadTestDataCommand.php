@@ -41,22 +41,17 @@ class LoadTestDataCommand extends Command
             [
                 'name' => 'Adivina el Número',
                 'description' => 'Adivina el número secreto entre 1 y 100. Cada intento incorrecto reduce tu puntuación.',
-                'image' => '/images/adivina-game.png',
+                'image' => '/images/adivina-game.jpg',
             ],
             [
                 'name' => 'Snake',
                 'description' => 'Controla la serpiente y come la comida roja. No choques contra las paredes ni contra ti mismo.',
-                'image' => '/images/snake-game.png',
-            ],
-            [
-                'name' => 'Snake 2',
-                'description' => 'Segunda versión del clásico juego Snake con velocidad incrementada.',
-                'image' => '/images/snake2-game.png',
+                'image' => '/images/snake-game.jpg',
             ],
             [
                 'name' => 'Pong',
                 'description' => 'Controla la paleta y evita que la pelota se escape. Cada rebote suma puntos.',
-                'image' => '/images/pong-game.png',
+                'image' => '/images/pong-game.jpg',
             ],
         ];
 

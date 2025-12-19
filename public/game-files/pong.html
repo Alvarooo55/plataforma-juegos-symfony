@@ -160,6 +160,9 @@ setInterval(draw, 10);
 // Control paleta
 document.addEventListener("keydown", e => {
   if(gameOver) return;
+  if(e.key === "ArrowUp" || e.key === "ArrowDown") {
+    e.preventDefault(); // Evitar scroll de la página
+  }
   if(e.key === "ArrowUp" && paddleY > 0) paddleY -= 15;
   if(e.key === "ArrowDown" && paddleY + paddleHeight < canvas.height) paddleY += 15;
 });

@@ -3,38 +3,48 @@
 {% block title %}Inicio - Plataforma de Juegos{% endblock %}
 
 {% block content %}
-<div class="card text-center">
-    <h1 style="color: #667eea; margin-bottom: 1rem;">Bienvenido a la Plataforma de Juegos</h1>
-    <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
-        La mejor plataforma para jugar y competir con tus amigos
-    </p>
-    
-    <div id="home-logged-out">
-        <p style="margin-bottom: 2rem;">Para empezar a jugar, necesitas iniciar sesión o registrarte</p>
-        <a href="/login" class="btn-primary">Iniciar Sesión</a>
-        <a href="/register" class="btn-secondary">Registrarse</a>
-    </div>
+<div class="card">
+    <div class="hero-section">
+        <h1>Bienvenido a GameHub</h1>
+        <p class="subtitle">
+            Tu plataforma definitiva para jugar y competir con jugadores de todo el mundo
+        </p>
+        
+        <div id="home-logged-out">
+            <p style="color: #5a6c7d; margin-bottom: 2rem; font-size: 1.05rem;">Únete ahora y comienza tu aventura</p>
+            <div class="cta-buttons">
+                <a href="/login" class="btn-primary">Iniciar Sesión</a>
+                <a href="/register" class="btn-secondary">Crear Cuenta</a>
+            </div>
+        </div>
 
-    <div id="home-logged-in" class="hidden">
-        <p style="margin-bottom: 2rem;">¡Estás listo para jugar!</p>
-        <a href="/games" class="btn-primary">Ver Juegos Disponibles</a>
+        <div id="home-logged-in" class="hidden">
+            <p style="color: #5a6c7d; margin-bottom: 2rem; font-size: 1.05rem;">¡Todo listo! Explora nuestros juegos</p>
+            <a href="/games" class="btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">Explorar Juegos</a>
+        </div>
     </div>
 </div>
 
 <div class="card">
-    <h2 style="color: #667eea; margin-bottom: 1rem;">Características</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
-        <div style="text-align: center;">
-            <h3 style="color: #667eea;">🎯 Múltiples Juegos</h3>
-            <p style="color: #666;">Accede a una variedad de juegos divertidos</p>
+    <div class="page-header" style="text-align: center;">
+        <h2>¿Por qué GameHub?</h2>
+        <p>Descubre lo que hace de nuestra plataforma la mejor opción para gamers</p>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🎮</div>
+            <h3>Múltiples Juegos</h3>
+            <p>Accede a una creciente biblioteca de juegos clásicos y modernos, todos en un solo lugar</p>
         </div>
-        <div style="text-align: center;">
-            <h3 style="color: #667eea;">🏆 Rankings</h3>
-            <p style="color: #666;">Compite con otros jugadores por el primer lugar</p>
+        <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>Rankings Globales</h3>
+            <p>Compite con jugadores de todo el mundo y escala posiciones en las tablas de clasificación</p>
         </div>
-        <div style="text-align: center;">
-            <h3 style="color: #667eea;">📊 Puntuaciones</h3>
-            <p style="color: #666;">Guarda y consulta tus mejores resultados</p>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Estadísticas Detalladas</h3>
+            <p>Guarda y analiza tus puntuaciones para mejorar continuamente tu rendimiento</p>
         </div>
     </div>
 </div>
