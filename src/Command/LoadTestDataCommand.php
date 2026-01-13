@@ -4,12 +4,14 @@ namespace App\Command;
 
 use App\Entity\Application;
 use App\Entity\Game;
+use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 #[AsCommand(
     name: 'app:load-test-data',
@@ -17,14 +19,39 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 class LoadTestDataCommand extends Command
 {
-    public function __construct(private EntityManagerInterface $entityManager)
-    {
+    public function __construct(
+        private EntityManagerInterface $entityManager,
+        private UserPasswordHasherInterface $passwordHasher
+    ) {
         parent::__construct();
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+
+        // Crear usuario administrador
+        $admin = new User();
+        $admin->setUsername('admin');
+        $admin->setEmail('admin@juegos.com');
+        $admin->setRoles(['ROLE_ADMIN', 'ROLE_USER']);
+        $admin->setActivo(true);
+        
+        $hashedPassword = $this->passwordHasher->hashPassword($admin, 'admin123');
+        $admin->setPassword($hashedPassword);
+        $admin->setApiToken(bin2hex(random_bytes(32)));
+        
+        $this->entityManager->persist($admin);
+        
+        $io->success('Usuario administrador creado:');
+        $io->table(
+            ['Campo', 'Valor'],
+            [
+                ['Email', 'admin@juegos.com'],
+                ['Password', 'admin123'],
+                ['Roles', 'ROLE_ADMIN, ROLE_USER'],
+            ]
+        );
 
         // Crear aplicación de prueba
         $application = new Application();

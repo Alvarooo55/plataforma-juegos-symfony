@@ -1,0 +1,56 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Juegos - Admin{% endblock %}
+
+{% block admin_content %}
+<div class="content-header">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>🎯 Gestión de Juegos</h1>
+        <a href="{{ path('admin_game_new') }}" class="btn btn-primary">➕ Nuevo Juego</a>
+    </div>
+</div>
+
+<div class="content-body">
+    {% if games is empty %}
+        <p style="text-align: center; color: #666; padding: 40px;">No hay juegos registrados</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Game Token</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for game in games %}
+                <tr>
+                    <td>{{ game.id }}</td>
+                    <td>{{ game.name }}</td>
+                    <td>{{ game.description|slice(0, 50) }}{{ game.description|length > 50 ? '...' : '' }}</td>
+                    <td>
+                        {% if game.activo %}
+                            <span class="badge badge-success">Activo</span>
+                        {% else %}
+                            <span class="badge badge-danger">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-size: 11px; max-width: 150px; overflow: hidden; text-overflow: ellipsis;">
+                        {{ game.token|slice(0, 20) }}...
+                    </td>
+                    <td>
+                        <a href="{{ path('admin_game_edit', {id: game.id}) }}" class="btn btn-warning btn-sm">✏️ Editar</a>
+                        <form method="post" action="{{ path('admin_game_delete', {id: game.id}) }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar este juego?');">
+                            <button type="submit" class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

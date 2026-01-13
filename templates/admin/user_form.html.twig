@@ -1,0 +1,56 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}{{ user ? 'Editar' : 'Nuevo' }} Usuario - Admin{% endblock %}
+
+{% block admin_content %}
+<div class="content-header">
+    <h1>{{ user ? '✏️ Editar' : '➕ Nuevo' }} Usuario</h1>
+</div>
+
+<div class="content-body">
+    <form method="post">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" value="{{ user ? user.username : '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="{{ user ? user.email : '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Contraseña {{ user ? '(dejar vacío para no cambiar)' : '' }}:</label>
+            <input type="password" id="password" name="password" {{ user ? '' : 'required' }}>
+        </div>
+
+        <div class="form-group">
+            <label>Roles:</label>
+            <div>
+                <label style="display: inline-block; margin-right: 20px;">
+                    <input type="checkbox" name="roles[]" value="ROLE_USER" 
+                        {{ user and 'ROLE_USER' in user.roles ? 'checked' : (not user ? 'checked' : '') }}>
+                    Usuario
+                </label>
+                <label style="display: inline-block;">
+                    <input type="checkbox" name="roles[]" value="ROLE_ADMIN" 
+                        {{ user and 'ROLE_ADMIN' in user.roles ? 'checked' : '' }}>
+                    Administrador
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="activo" value="1" {{ user ? (user.activo ? 'checked' : '') : 'checked' }}>
+                Usuario activo
+            </label>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button type="submit" class="btn btn-primary">💾 Guardar</button>
+            <a href="{{ path('admin_users') }}" class="btn btn-warning">❌ Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

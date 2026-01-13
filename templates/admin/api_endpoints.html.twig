@@ -1,0 +1,50 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}API Endpoints - Admin{% endblock %}
+
+{% block admin_content %}
+<div class="content-header">
+    <h1>🔌 Documentación de API Endpoints</h1>
+</div>
+
+<div class="content-body">
+    {% for category, categoryEndpoints in endpoints %}
+        <h2 style="color: #667eea; margin-top: 30px; margin-bottom: 15px;">{{ category }}</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 100px;">Método</th>
+                    <th>Ruta</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for endpoint in categoryEndpoints %}
+                <tr>
+                    <td>
+                        <span class="badge badge-{{ endpoint.method == 'GET' ? 'primary' : 'success' }}">
+                            {{ endpoint.method }}
+                        </span>
+                    </td>
+                    <td><code style="background: #f4f4f4; padding: 4px 8px; border-radius: 4px;">{{ endpoint.path }}</code></td>
+                    <td>{{ endpoint.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+
+    <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+        <h3 style="color: #667eea; margin-bottom: 15px;">📝 Notas de Autenticación</h3>
+        <ul style="line-height: 1.8;">
+            <li><strong>User Token:</strong> Enviar en header <code>Authorization: Bearer {token}</code></li>
+            <li><strong>Application API Key:</strong> Enviar en header <code>X-Api-Key: {apiKey}</code></li>
+            <li><strong>Game Token:</strong> Enviar en el body del POST al guardar puntuaciones</li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{{ path('frontend_home') }}/POSTMAN_TESTS.md" class="btn btn-primary">📄 Ver Documentación Completa</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,434 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Panel Profesional - Admin{% endblock %}
+
+{% block admin_content %}
+<style>
+    .professional-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+    }
+    .professional-header h1 {
+        margin: 0 0 10px 0;
+        font-size: 2.5em;
+        font-weight: 700;
+    }
+    .professional-header p {
+        margin: 0;
+        opacity: 0.95;
+        font-size: 1.1em;
+    }
+    .datetime-widget {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.3);
+        border: 2px solid rgba(255,255,255,0.1);
+    }
+    .datetime-widget .time {
+        font-size: 3em;
+        font-weight: bold;
+        margin-bottom: 5px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        font-variant-numeric: tabular-nums;
+    }
+    .datetime-widget .date {
+        font-size: 1.3em;
+        opacity: 0.95;
+    }
+    .api-documentation {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin: 30px 0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .api-documentation h2 {
+        color: #1e3a8a;
+        margin-bottom: 25px;
+        font-size: 2em;
+        border-bottom: 3px solid #3b82f6;
+        padding-bottom: 10px;
+    }
+    .endpoint-category {
+        margin-bottom: 30px;
+    }
+    .endpoint-category h3 {
+        color: #3b82f6;
+        margin-bottom: 15px;
+        font-size: 1.5em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .endpoint-card {
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s;
+    }
+    .endpoint-card:hover {
+        border-color: #3b82f6;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        transform: translateY(-2px);
+    }
+    .endpoint-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+    .method-badge {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 0.85em;
+        letter-spacing: 0.5px;
+    }
+    .method-get {
+        background: #10b981;
+        color: white;
+    }
+    .method-post {
+        background: #3b82f6;
+        color: white;
+    }
+    .method-put {
+        background: #f59e0b;
+        color: white;
+    }
+    .method-delete {
+        background: #ef4444;
+        color: white;
+    }
+    .endpoint-path {
+        flex: 1;
+        font-family: 'Courier New', monospace;
+        font-size: 1.1em;
+        color: #1e3a8a;
+        font-weight: 600;
+    }
+    .endpoint-description {
+        color: #64748b;
+        margin-bottom: 15px;
+        font-size: 0.95em;
+    }
+    .dto-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 15px;
+    }
+    .dto-box {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 15px;
+    }
+    .dto-box h4 {
+        color: #1e3a8a;
+        margin: 0 0 10px 0;
+        font-size: 1em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .dto-field {
+        padding: 8px 0;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 0.9em;
+    }
+    .dto-field:last-child {
+        border-bottom: none;
+    }
+    .dto-field-name {
+        font-family: 'Courier New', monospace;
+        color: #3b82f6;
+        font-weight: 600;
+    }
+    .dto-field-type {
+        color: #059669;
+        font-style: italic;
+        margin-left: 8px;
+    }
+    .dto-field-desc {
+        color: #64748b;
+        font-size: 0.85em;
+        margin-top: 3px;
+    }
+    .games-data-section {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin: 30px 0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .games-data-section h2 {
+        color: #1e3a8a;
+        margin-bottom: 25px;
+        font-size: 2em;
+        border-bottom: 3px solid #3b82f6;
+        padding-bottom: 10px;
+    }
+    .game-detail-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border: 2px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+    }
+    .game-detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #94a3b8;
+    }
+    .game-detail-header h3 {
+        color: #1e3a8a;
+        margin: 0;
+        font-size: 1.8em;
+    }
+    .game-detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    .game-detail-item {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #3b82f6;
+    }
+    .game-detail-label {
+        color: #64748b;
+        font-size: 0.85em;
+        margin-bottom: 5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .game-detail-value {
+        color: #1e3a8a;
+        font-size: 1.5em;
+        font-weight: bold;
+    }
+    .recent-scores-table {
+        width: 100%;
+        margin-top: 15px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .recent-scores-table th {
+        background: #1e3a8a;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+    }
+    .recent-scores-table td {
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .recent-scores-table tr:hover {
+        background: #f8fafc;
+    }
+    .score-highlight {
+        color: #f59e0b;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+</style>
+
+<div class="professional-header">
+    <h1>🎯 Panel Profesional de Administración</h1>
+    <p>Documentación completa de API, estadísticas detalladas y gestión integral del sistema</p>
+</div>
+
+<div class="content-body">
+    <!-- Reloj y Fecha en Tiempo Real -->
+    <div class="datetime-widget">
+        <div class="time" id="current-time">--:--:--</div>
+        <div class="date" id="current-date">---</div>
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('current-time').textContent = `${hours}:${minutes}:${seconds}`;
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString('es-ES', options);
+            document.getElementById('current-date').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+        }
+        
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    </script>
+
+    <!-- Documentación Completa de la API -->
+    <div class="api-documentation">
+        <h2>📡 Documentación Completa de Endpoints API</h2>
+        
+        {% for category, categoryEndpoints in endpoints %}
+        <div class="endpoint-category">
+            <h3>
+                {% if category == 'Autenticación' %}
+                    🔐
+                {% elseif category == 'Juegos' %}
+                    🎮
+                {% else %}
+                    🏆
+                {% endif %}
+                {{ category }}
+            </h3>
+            
+            {% for endpoint in categoryEndpoints %}
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method-badge method-{{ endpoint.method|lower }}">{{ endpoint.method }}</span>
+                    <div class="endpoint-path">{{ endpoint.path }}</div>
+                </div>
+                <div class="endpoint-description">
+                    {{ endpoint.description }}
+                </div>
+                
+                {% if endpoint.requestDTO is defined and endpoint.requestDTO is not empty %}
+                <div class="dto-section">
+                    <div class="dto-box">
+                        <h4>📥 Request DTO</h4>
+                        {% for fieldName, fieldInfo in endpoint.requestDTO %}
+                        <div class="dto-field">
+                            <div>
+                                <span class="dto-field-name">{{ fieldName }}</span>
+                                <span class="dto-field-type">{{ fieldInfo.type }}</span>
+                                {% if fieldInfo.required is defined and fieldInfo.required %}
+                                    <span style="color: #ef4444; font-weight: bold; margin-left: 5px;">*</span>
+                                {% endif %}
+                            </div>
+                            <div class="dto-field-desc">{{ fieldInfo.description }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if endpoint.responseDTO is defined and endpoint.responseDTO is not empty %}
+                    <div class="dto-box">
+                        <h4>📤 Response DTO</h4>
+                        {% for fieldName, fieldInfo in endpoint.responseDTO %}
+                        <div class="dto-field">
+                            <div>
+                                <span class="dto-field-name">{{ fieldName }}</span>
+                                <span class="dto-field-type">{{ fieldInfo.type }}</span>
+                            </div>
+                            <div class="dto-field-desc">{{ fieldInfo.description }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Datos Detallados de Juegos -->
+    <div class="games-data-section">
+        <h2>🎮 Datos Completos de Juegos</h2>
+        
+        {% if gameStats is empty %}
+            <p style="text-align: center; color: #666; padding: 40px;">No hay juegos registrados en el sistema</p>
+        {% else %}
+            {% for gameStat in gameStats %}
+            <div class="game-detail-card">
+                <div class="game-detail-header">
+                    <h3>{{ gameStat.game.name }}</h3>
+                    {% if gameStat.game.activo %}
+                        <span class="badge badge-success" style="font-size: 1em; padding: 8px 16px;">✓ ACTIVO</span>
+                    {% else %}
+                        <span class="badge badge-danger" style="font-size: 1em; padding: 8px 16px;">✗ INACTIVO</span>
+                    {% endif %}
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: #64748b;">Descripción:</strong>
+                    <p style="color: #1e293b; margin: 5px 0;">{{ gameStat.game.description ?? 'Sin descripción disponible' }}</p>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <strong style="color: #64748b;">Archivo del juego:</strong>
+                    <p style="color: #1e293b; margin: 5px 0; font-family: 'Courier New', monospace;">{{ gameStat.game.file ?? 'No especificado' }}</p>
+                </div>
+                
+                <div class="game-detail-grid">
+                    <div class="game-detail-item">
+                        <div class="game-detail-label">Total Partidas</div>
+                        <div class="game-detail-value">{{ gameStat.totalPlays }}</div>
+                    </div>
+                    <div class="game-detail-item">
+                        <div class="game-detail-label">Jugadores Únicos</div>
+                        <div class="game-detail-value">{{ gameStat.uniquePlayers }}</div>
+                    </div>
+                    <div class="game-detail-item">
+                        <div class="game-detail-label">Mejor Puntuación</div>
+                        <div class="game-detail-value" style="color: #f59e0b;">{{ gameStat.bestScore }}</div>
+                    </div>
+                    <div class="game-detail-item">
+                        <div class="game-detail-label">Puntuación Promedio</div>
+                        <div class="game-detail-value">{{ gameStat.avgScore }}</div>
+                    </div>
+                    <div class="game-detail-item">
+                        <div class="game-detail-label">ID del Juego</div>
+                        <div class="game-detail-value" style="font-size: 1.2em;">{{ gameStat.game.id }}</div>
+                    </div>
+                    <div class="game-detail-item">
+                        <div class="game-detail-label">Token de Acceso</div>
+                        <div class="game-detail-value" style="font-size: 0.8em; word-break: break-all;">{{ gameStat.game.token ?? 'N/A' }}</div>
+                    </div>
+                </div>
+                
+                {% if gameStat.totalPlays > 0 %}
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #1e3a8a; margin-bottom: 10px;">📊 Últimas 5 Puntuaciones</h4>
+                    <table class="recent-scores-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Puntuación</th>
+                                <th>Fecha y Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for score in gameStat.recentScores|slice(0, 5) %}
+                            <tr>
+                                <td><strong>{{ score.user.username }}</strong></td>
+                                <td><span class="score-highlight">{{ score.score }}</span></td>
+                                <td>{{ score.createdAt|date('d/m/Y H:i:s') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

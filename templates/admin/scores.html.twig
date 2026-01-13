@@ -1,0 +1,44 @@
+{% extends 'base_admin.html.twig' %}
+
+{% block title %}Puntuaciones - Admin{% endblock %}
+
+{% block admin_content %}
+<div class="content-header">
+    <h1>🏆 Gestión de Puntuaciones</h1>
+</div>
+
+<div class="content-body">
+    {% if scores is empty %}
+        <p style="text-align: center; color: #666; padding: 40px;">No hay puntuaciones registradas</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Juego</th>
+                    <th>Puntuación</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for score in scores %}
+                <tr>
+                    <td>{{ score.id }}</td>
+                    <td>{{ score.user.username }}</td>
+                    <td>{{ score.game.name }}</td>
+                    <td><strong>{{ score.score }}</strong></td>
+                    <td>{{ score.createdAt|date('d/m/Y H:i') }}</td>
+                    <td>
+                        <form method="post" action="{{ path('admin_score_delete', {id: score.id}) }}" style="display: inline;" onsubmit="return confirm('¿Estás seguro de eliminar esta puntuación?');">
+                            <button type="submit" class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}
